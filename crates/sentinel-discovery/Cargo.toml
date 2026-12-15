@@ -1,0 +1,18 @@
+[package]
+name = "sentinel-discovery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+csv = "1.4.0"
+futures = "0.3.34"
+ipnet = "2.12.3"
+sentinel-core = { version = "0.1.0", path = "../sentinel-core" }
+thiserror = "2.0.21"
+tokio = { version = "1.54.2", features = ["sync", "rt", "time", "macros"] }
+tokio-util = "0.7.20"

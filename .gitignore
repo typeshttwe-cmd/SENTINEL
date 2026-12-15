@@ -1,0 +1,9 @@
+/target
+node_modules
+/frontend/dist
+/apps/desktop/gen
+*.pcap
+*.pcapng
+*.db
+*.db-wal
+*.db-shm

@@ -1,0 +1,16 @@
+[package]
+name = "sentinel-monitoring"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sentinel-core = { version = "0.1.0", path = "../sentinel-core" }
+serde = { version = "1.0.230", features = ["derive"] }
+tokio = { version = "1.54.2", features = ["sync", "rt", "time", "macros"] }
+tokio-util = "0.7.20"
+ts-rs = "12.0.1"
