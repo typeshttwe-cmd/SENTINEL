@@ -2,6 +2,7 @@ import { listen } from "@tauri-apps/api/event";
 import { create } from "zustand";
 import { api, errorText } from "./api";
 import type { Analysis } from "./types/Analysis";
+import type { CheckReport } from "./types/CheckReport";
 import type { DeviceEvent } from "./types/DeviceEvent";
 import type { DeviceView } from "./types/DeviceView";
 import type { Interface } from "./types/Interface";
@@ -13,7 +14,7 @@ import type { Progress } from "./types/Progress";
 import type { ScanStatus } from "./types/ScanStatus";
 import type { Settings } from "./types/Settings";
 
-export type Page = "overview" | "discovery" | "topology" | "monitoring" | "capture" | "settings";
+export type Page = "overview" | "discovery" | "topology" | "monitoring" | "capture" | "diagnostics" | "settings";
 
 export interface Notice {
   id: number;
@@ -42,6 +43,8 @@ interface State {
   captureId: number;
   opening: boolean;
   openProgress: Progress | null;
+  check: CheckReport | null;
+  checking: boolean;
   scanDialog: boolean;
   palette: boolean;
   notices: Notice[];
@@ -73,6 +76,8 @@ export const useStore = create<State>(() => ({
   captureId: 0,
   opening: false,
   openProgress: null,
+  check: null,
+  checking: false,
   scanDialog: false,
   palette: false,
   notices: [],
@@ -124,6 +129,13 @@ export async function openCapture() {
     openProgress: null,
     ...(capture ? { capture, captureId: s.captureId + 1, page: "capture" as const } : {}),
   }));
+}
+
+export async function runCheck(host: string, port: number | null) {
+  if (get().checking) return;
+  set({ checking: true });
+  const check = await attempt(() => api.check(host, port));
+  set(check ? { checking: false, check } : { checking: false });
 }
 
 export const closeCapture = () =>

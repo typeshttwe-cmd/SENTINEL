@@ -2,7 +2,7 @@
 
 A desktop application for understanding the networks you run: which devices are on them, how much traffic your computer moves, and whether the path to the gateway is healthy. Written in Rust, with a React interface in a Tauri 2 window.
 
-**Status: alpha.** Discovery, topology, monitoring and the analysis of capture files work on Windows. The Linux code is written but has only been type-checked, not run. Live packet capture and diagnostics are planned; see the [roadmap](docs/ROADMAP.md).
+**Status: alpha.** Discovery, topology, monitoring, connection checks and the analysis of capture files work on Windows. The Linux code is written but has only been type-checked, not run. Live packet capture and further diagnostics are planned; see the [roadmap](docs/ROADMAP.md).
 
 ## What it does
 
@@ -11,6 +11,8 @@ A desktop application for understanding the networks you run: which devices are 
 **Topology.** Draws devices grouped by IP network and exports the drawing as SVG.
 
 **Monitoring.** Records throughput for every active interface, plus latency and packet loss to the gateway. History covers 1 minute to 7 days.
+
+**Diagnostics.** Checks one host you name: name lookup, ping and a TCP connection. It explains what the results do and do not prove.
 
 **PCAP Analyzer.** Opens PCAP and PCAPNG files of any size and shows traffic over time, protocols, conversations and single packets with their decoded fields and bytes. Filtered packets can be saved as a new file; the original is never changed. [Supported protocols](docs/PROTOCOLS.md)
 
@@ -50,13 +52,14 @@ pnpm --filter sentinel-frontend test
 
 ## Privacy
 
-Everything stays on your computer in one SQLite file. SENTINEL has no accounts, telemetry or update checks. It sends network traffic in three cases only:
+Everything stays on your computer in one SQLite file. SENTINEL has no accounts, telemetry or update checks. It sends network traffic in four cases only:
 
 | Traffic | When |
 | --- | --- |
 | Ping to your gateway every 2 seconds | While monitoring, unless turned off |
 | One ping per address of a local network | When you start a scan |
 | Name lookups at your DNS server | After a scan, unless turned off |
+| Name lookup, 4 pings and a TCP connection per address, 4 at most | When you check a connection |
 
 It does not need administrator rights.
 

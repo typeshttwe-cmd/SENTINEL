@@ -9,16 +9,17 @@ apps/desktop (Tauri shell: commands, scan and monitoring lifecycles)
     ├── sentinel-platform     operating-system calls
     ├── sentinel-discovery    sweep, observations, vendor lookup
     ├── sentinel-monitoring   sampling engine, rate calculation
+    ├── sentinel-diagnostics  checks of a single host
     ├── sentinel-storage      SQLite
     └── sentinel-pcap         capture files: reading, statistics, filters
             └── sentinel-protocols    packet dissection
 ```
 
-The first four crates depend on `sentinel-core`, which holds domain types and safety rules and does no I/O. The last two depend on neither it nor each other's callers, so they can be tested and fuzzed alone.
+The first five crates depend on `sentinel-core`, which holds domain types and safety rules and does no I/O. The last two depend on neither it nor each other's callers, so they can be tested and fuzzed alone.
 
-`sentinel-discovery` and `sentinel-monitoring` never call the operating system themselves. They receive it as a function or trait, so their tests run without a network.
+`sentinel-discovery` and `sentinel-monitoring` never call the operating system themselves. They receive it as a function or trait, so their tests run without a network. `sentinel-diagnostics` receives ping the same way, and uses Tokio for name lookups and TCP connections.
 
-More crates from the plan (capture, diagnostics and others) will be added with their first working feature, not before.
+More crates from the plan (capture, security insights and others) will be added with their first working feature, not before.
 
 ## Decisions
 

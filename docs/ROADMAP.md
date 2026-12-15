@@ -37,9 +37,8 @@ Phases follow the master plan. An item is checked only when it works and has tes
 ## Beta
 
 - **Phase 4: Capture engine.** Npcap and libpcap backends, sessions, PCAP export.
-- **Phase 7: Diagnostics.** Ping, traceroute, DNS, TCP and MTU checks with reports.
 
-Phases 5 and 6 began before phase 4, because reading files needs no capture driver.
+Phases 5 to 7 began before phase 4, because they need no capture driver.
 
 **Phase 5: Protocols**
 
@@ -55,6 +54,13 @@ Phases 5 and 6 began before phase 4, because reading files needs no capture driv
 - [x] Streaming PCAP and PCAPNG readers, statistics, filters and export
 - [ ] Verified with a collection of real captures from other tools
 - [ ] Comparing two captures, filtering by time
+
+**Phase 7: Diagnostics**
+
+- [x] Name lookup, ping and TCP connection to one host, with conclusions
+- [ ] Traceroute, MTU and DNS server comparison
+- [ ] IPv6 ping
+- [ ] Saved reports
 
 ## 1.0 and later
 

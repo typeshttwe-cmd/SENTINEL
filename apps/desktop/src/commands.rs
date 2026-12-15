@@ -3,9 +3,10 @@
 //! Commands never accept file paths: every file is chosen in a system dialog
 //! opened from here.
 
-use std::{fs, io::Read, path::PathBuf};
+use std::{fs, io::Read, path::PathBuf, sync::Arc};
 
 use sentinel_core::{Interface, PlatformStatus, now_ms};
+use sentinel_diagnostics::{CheckReport, Host};
 use sentinel_discovery::OuiDatabase;
 use sentinel_storage::{
     BandwidthHistory, Device, DeviceEdit, DeviceEvent, LatencyHistory, MonitoringSession, Settings,
@@ -273,6 +274,17 @@ pub async fn import_vendors(app: AppHandle, state: State<'_, AppState>) -> Resul
         state.set_vendors(db);
         count
     }))
+}
+
+/// Checks one host, and one port if given, at the user's request.
+#[tauri::command]
+pub async fn check_connection(host: String, port: Option<u16>) -> Result<CheckReport> {
+    let host = Host::parse(&host).map_err(AppError::invalid)?;
+    if port == Some(0) {
+        return Err(AppError::invalid("the port must be between 1 and 65535"));
+    }
+    let ping = Arc::new(|ip, timeout| sentinel_platform::ping(ip, None, timeout));
+    Ok(sentinel_diagnostics::check(host, port, ping).await)
 }
 
 pub async fn choose_save_path(

@@ -785,6 +785,37 @@ progress {
   color: #fff;
 }
 
+/* Diagnostics */
+
+.report {
+  display: grid;
+  gap: 14px;
+}
+
+.report.stale {
+  opacity: 0.5;
+}
+
+.findings li {
+  flex-wrap: nowrap;
+}
+
+.findings b {
+  flex: 0 0 64px;
+}
+
+.findings .good b {
+  color: var(--good);
+}
+
+.findings .problem b {
+  color: var(--bad);
+}
+
+.card > h3 + table {
+  margin-top: 8px;
+}
+
 /* Overlays */
 
 .panel {

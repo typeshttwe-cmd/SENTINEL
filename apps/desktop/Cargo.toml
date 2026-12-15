@@ -12,6 +12,7 @@ workspace = true
 futures = "0.3.34"
 ipnet = "2.12.3"
 sentinel-core = { version = "0.1.0", path = "../../crates/sentinel-core" }
+sentinel-diagnostics = { version = "0.1.0", path = "../../crates/sentinel-diagnostics" }
 sentinel-discovery = { version = "0.1.0", path = "../../crates/sentinel-discovery" }
 sentinel-monitoring = { version = "0.1.0", path = "../../crates/sentinel-monitoring" }
 sentinel-pcap = { version = "0.1.0", path = "../../crates/sentinel-pcap" }

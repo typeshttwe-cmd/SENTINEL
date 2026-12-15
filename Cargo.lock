@@ -2969,6 +2969,7 @@ dependencies = [
  "futures",
  "ipnet",
  "sentinel-core",
+ "sentinel-diagnostics",
  "sentinel-discovery",
  "sentinel-monitoring",
  "sentinel-pcap",
@@ -2986,6 +2987,17 @@ dependencies = [
  "tracing",
  "tracing-appender",
  "tracing-subscriber",
+ "ts-rs",
+]
+
+[[package]]
+name = "sentinel-diagnostics"
+version = "0.1.0"
+dependencies = [
+ "futures",
+ "sentinel-core",
+ "serde",
+ "tokio",
  "ts-rs",
 ]
 

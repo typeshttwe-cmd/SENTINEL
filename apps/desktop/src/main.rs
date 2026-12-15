@@ -127,6 +127,7 @@ fn main() {
             commands::backup_database,
             commands::check_database,
             commands::export_svg,
+            commands::check_connection,
             capture::capture_current,
             capture::capture_open,
             capture::capture_cancel,

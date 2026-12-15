@@ -17,6 +17,7 @@ const PAGES: [Page, string][] = [
   ["topology", "Topology"],
   ["monitoring", "Monitoring"],
   ["capture", "PCAP Analyzer"],
+  ["diagnostics", "Diagnostics"],
   ["settings", "Settings"],
 ];
 

@@ -11,6 +11,7 @@ Only the latest version receives fixes.
 SENTINEL observes networks you own or are allowed to administer. It does not and will not include exploitation, credential collection, TLS interception or packet injection.
 
 - Scans start only on request and only cover private, directly attached IPv4 networks of up to 1,022 addresses. This is enforced in `SweepTarget`, below the user interface.
+- A connection check covers one host and one port per request and sends no data over the connection.
 - The application runs without administrator rights and never raises its own.
 - The window may only call the commands listed in `apps/desktop/src/main.rs`. Its content security policy blocks every outside connection.
 - Commands do not accept file paths. Files are chosen in system dialogs opened by Rust.

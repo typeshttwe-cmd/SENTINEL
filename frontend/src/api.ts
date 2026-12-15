@@ -3,6 +3,7 @@ import type { Analysis } from "./types/Analysis";
 import type { AppError } from "./types/AppError";
 import type { BandwidthHistory } from "./types/BandwidthHistory";
 import type { CaptureExport } from "./types/CaptureExport";
+import type { CheckReport } from "./types/CheckReport";
 import type { DeviceEdit } from "./types/DeviceEdit";
 import type { DeviceEvent } from "./types/DeviceEvent";
 import type { DeviceView } from "./types/DeviceView";
@@ -54,6 +55,8 @@ export const api = {
   backup: () => invoke<string | null>("backup_database"),
   checkDatabase: () => invoke<string[]>("check_database"),
   exportSvg: (svg: string) => invoke<string | null>("export_svg", { svg }),
+  check: (host: string, port: number | null) =>
+    invoke<CheckReport>("check_connection", { host, port }),
   capture: () => invoke<Analysis | null>("capture_current"),
   captureOpen: () => invoke<Analysis | null>("capture_open"),
   captureCancel: () => invoke<void>("capture_cancel"),
