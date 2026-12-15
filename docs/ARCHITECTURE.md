@@ -1,0 +1,54 @@
+# Architecture
+
+SENTINEL is a modular monolith: one process, split into crates with one-way dependencies.
+
+```
+frontend (React)
+    │  typed commands and events
+apps/desktop (Tauri shell: commands, scan and monitoring lifecycles)
+    ├── sentinel-platform     operating-system calls
+    ├── sentinel-discovery    sweep, observations, vendor lookup
+    ├── sentinel-monitoring   sampling engine, rate calculation
+    └── sentinel-storage      SQLite
+            all depend on
+        sentinel-core         domain types, safety rules, no I/O
+```
+
+`sentinel-discovery` and `sentinel-monitoring` never call the operating system themselves. They receive it as a function or trait, so their tests run without a network.
+
+More crates from the plan (capture, protocols, flows, diagnostics and others) will be added with their first working feature, not before.
+
+## Decisions
+
+**Blocking platform calls.** Functions in `sentinel-platform` block. Callers run them on Tokio's blocking threads, which keeps the platform code simple and the window responsive.
+
+**Bounded everything.** Monitoring events pass through a channel of 16. If storage falls behind, sampling waits; the next sample then covers the longer interval. A sweep runs at most 32 probes at once. Chart queries return at most 2,000 points.
+
+**Measured intervals.** Rates divide by the time that actually passed according to a monotonic clock, not by the configured interval. A counter that goes backwards produces a gap.
+
+**Sweep limits live in a type.** `SweepTarget` can only be created for a private IPv4 network that is directly attached and has at most 1,022 addresses. The sweeper accepts nothing else, so no code path can scan an arbitrary network.
+
+**Device identity.** A device is identified by its MAC address, or by interface and IP address while no MAC address is known. One device can have many addresses. Two consequences follow:
+
+- A phone that changes its private MAC address appears as a new device.
+- Inventories from two networks that reuse the same addresses stay separate as long as MAC addresses are known.
+
+**Files are chosen in Rust.** No command accepts a path. Imports and exports open a system dialog from the Rust side, so a compromised page could not read or write files on its own.
+
+**Generated contracts.** TypeScript types come from the Rust types through `ts-rs`. CI fails if the committed files are out of date.
+
+**Own chart component.** Charts are a small SVG component instead of a library. It breaks lines where nothing was measured, and offers a keyboard-accessible readout and a table.
+
+## Data
+
+One SQLite database in write-ahead mode, with embedded migrations.
+
+| Table | Content | Kept |
+| --- | --- | --- |
+| `devices`, `device_addresses`, `device_events` | Inventory | Until you forget a device |
+| `interface_metrics`, `latency_samples` | Measurements | Retention period, 7 days by default |
+| `monitoring_sessions` | When monitoring ran | Retention period |
+| `interfaces` | Names of interfaces seen while monitoring | Always |
+| `application_settings` | Preferences | Always |
+
+Never edit a released migration. Add a new one.

@@ -321,6 +321,13 @@ pub fn ping(target: Ipv4Addr, source: Option<Ipv4Addr>, timeout: Duration) -> Re
         IP_DEST_PROT_UNREACHABLE => unreachable("protocol unreachable"),
         IP_TTL_EXPIRED_TRANSIT => unreachable("time to live expired in transit"),
         IP_BAD_ROUTE | IP_BAD_DESTINATION => unreachable("no route to the target"),
+        // Windows' own ping prints "General failure" for this status.
+        IP_GENERAL_FAILURE => Err(Error::os(
+            OP,
+            "Windows blocked it on this computer. A VPN that disallows local network access, or a firewall, is the usual cause",
+        )),
+        // Other ICMP statuses have no system message.
+        code @ 11_000..=11_100 => Err(Error::os(OP, format!("ICMP status {code}"))),
         code => Err(win_error(OP, WIN32_ERROR(code))),
     }
 }
