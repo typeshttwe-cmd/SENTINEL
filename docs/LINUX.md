@@ -43,4 +43,4 @@ sudo sysctl -w net.ipv4.ping_group_range="0 2147483647"
 
 ## Packet capture
 
-Capture is not implemented yet. It will need libpcap and the `CAP_NET_RAW` capability. Settings shows whether both are present.
+Live capture is not implemented yet; opening capture files is and needs no extra rights. It will need libpcap and the `CAP_NET_RAW` capability. Settings shows whether both are present.

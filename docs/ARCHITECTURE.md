@@ -9,14 +9,16 @@ apps/desktop (Tauri shell: commands, scan and monitoring lifecycles)
     ├── sentinel-platform     operating-system calls
     ├── sentinel-discovery    sweep, observations, vendor lookup
     ├── sentinel-monitoring   sampling engine, rate calculation
-    └── sentinel-storage      SQLite
-            all depend on
-        sentinel-core         domain types, safety rules, no I/O
+    ├── sentinel-storage      SQLite
+    └── sentinel-pcap         capture files: reading, statistics, filters
+            └── sentinel-protocols    packet dissection
 ```
+
+The first four crates depend on `sentinel-core`, which holds domain types and safety rules and does no I/O. The last two depend on neither it nor each other's callers, so they can be tested and fuzzed alone.
 
 `sentinel-discovery` and `sentinel-monitoring` never call the operating system themselves. They receive it as a function or trait, so their tests run without a network.
 
-More crates from the plan (capture, protocols, flows, diagnostics and others) will be added with their first working feature, not before.
+More crates from the plan (capture, diagnostics and others) will be added with their first working feature, not before.
 
 ## Decisions
 
@@ -32,6 +34,10 @@ More crates from the plan (capture, protocols, flows, diagnostics and others) wi
 
 - A phone that changes its private MAC address appears as a new device.
 - Inventories from two networks that reuse the same addresses stay separate as long as MAC addresses are known.
+
+**Capture files stay on disk.** Opening a file reads it once, keeping statistics of fixed maximum size and a checkpoint every 2,000 packets. Lists and details read packets again from the nearest checkpoint. A file that changed in between is refused. One list request examines at most 500,000 packets, so a rare match never blocks for long.
+
+**One parser, two outputs.** Lists and the packet inspector use the same dissectors. The inspector only adds a description of each field, so the two cannot disagree.
 
 **Files are chosen in Rust.** No command accepts a path. Imports and exports open a system dialog from the Rust side, so a compromised page could not read or write files on its own.
 

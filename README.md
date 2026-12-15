@@ -2,7 +2,7 @@
 
 A desktop application for understanding the networks you run: which devices are on them, how much traffic your computer moves, and whether the path to the gateway is healthy. Written in Rust, with a React interface in a Tauri 2 window.
 
-**Status: alpha.** Discovery, topology and monitoring work on Windows. The Linux code is written but has only been type-checked, not run. Packet capture, PCAP analysis and diagnostics are planned; see the [roadmap](docs/ROADMAP.md).
+**Status: alpha.** Discovery, topology, monitoring and the analysis of capture files work on Windows. The Linux code is written but has only been type-checked, not run. Live packet capture and diagnostics are planned; see the [roadmap](docs/ROADMAP.md).
 
 ## What it does
 
@@ -12,6 +12,8 @@ A desktop application for understanding the networks you run: which devices are 
 
 **Monitoring.** Records throughput for every active interface, plus latency and packet loss to the gateway. History covers 1 minute to 7 days.
 
+**PCAP Analyzer.** Opens PCAP and PCAPNG files of any size and shows traffic over time, protocols, conversations and single packets with their decoded fields and bytes. Filtered packets can be saved as a new file; the original is never changed. [Supported protocols](docs/PROTOCOLS.md)
+
 ## What it will not tell you
 
 SENTINEL keeps observation and inference apart:
@@ -20,6 +22,7 @@ SENTINEL keeps observation and inference apart:
 - Time without measurements is a break in the chart, never zero.
 - A ping that could not be sent is not packet loss.
 - Interface rates are not added together, because VPN traffic also passes through a physical interface.
+- A protocol is named only when the packet's content matches it. Encrypted content stays encrypted.
 - Topology lines mean "same IP network". They do not claim a cable or Wi-Fi link.
 
 ## Build
@@ -59,7 +62,7 @@ It does not need administrator rights.
 
 ## Documentation
 
-[Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Windows](docs/WINDOWS.md) · [Linux](docs/LINUX.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Protocols](docs/PROTOCOLS.md) · [Windows](docs/WINDOWS.md) · [Linux](docs/LINUX.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ## License
 

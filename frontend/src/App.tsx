@@ -1,8 +1,9 @@
-import { Activity, Gauge, Network, Radar, Search, Settings as Cog, X } from "lucide-react";
+import { Activity, FileSearch, Gauge, Network, Radar, Search, Settings as Cog, X } from "lucide-react";
 import { useEffect } from "react";
 import { DevicePanel } from "./components/DevicePanel";
 import { Palette } from "./components/Palette";
 import { ScanDialog } from "./components/ScanDialog";
+import { Capture } from "./pages/Capture";
 import { Discovery } from "./pages/Discovery";
 import { Monitoring } from "./pages/Monitoring";
 import { Overview } from "./pages/Overview";
@@ -15,6 +16,7 @@ const PAGES: { id: Page; title: string; icon: typeof Gauge; view: () => React.Re
   { id: "discovery", title: "Discovery", icon: Radar, view: Discovery },
   { id: "topology", title: "Topology", icon: Network, view: Topology },
   { id: "monitoring", title: "Monitoring", icon: Activity, view: Monitoring },
+  { id: "capture", title: "PCAP Analyzer", icon: FileSearch, view: Capture },
   { id: "settings", title: "Settings", icon: Cog, view: Settings },
 ];
 

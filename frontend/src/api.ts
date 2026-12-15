@@ -1,6 +1,8 @@
 import { invoke } from "@tauri-apps/api/core";
+import type { Analysis } from "./types/Analysis";
 import type { AppError } from "./types/AppError";
 import type { BandwidthHistory } from "./types/BandwidthHistory";
+import type { CaptureExport } from "./types/CaptureExport";
 import type { DeviceEdit } from "./types/DeviceEdit";
 import type { DeviceEvent } from "./types/DeviceEvent";
 import type { DeviceView } from "./types/DeviceView";
@@ -8,6 +10,9 @@ import type { InterfaceList } from "./types/InterfaceList";
 import type { LatencyHistory } from "./types/LatencyHistory";
 import type { MonitoringSession } from "./types/MonitoringSession";
 import type { MonitorStatus } from "./types/MonitorStatus";
+import type { PacketDetail } from "./types/PacketDetail";
+import type { PacketFilter } from "./types/PacketFilter";
+import type { PacketPage } from "./types/PacketPage";
 import type { PlatformStatus } from "./types/PlatformStatus";
 import type { ScanOption } from "./types/ScanOption";
 import type { ScanStatus } from "./types/ScanStatus";
@@ -49,6 +54,15 @@ export const api = {
   backup: () => invoke<string | null>("backup_database"),
   checkDatabase: () => invoke<string[]>("check_database"),
   exportSvg: (svg: string) => invoke<string | null>("export_svg", { svg }),
+  capture: () => invoke<Analysis | null>("capture_current"),
+  captureOpen: () => invoke<Analysis | null>("capture_open"),
+  captureCancel: () => invoke<void>("capture_cancel"),
+  captureClose: () => invoke<void>("capture_close"),
+  capturePackets: (filter: PacketFilter, after: number) =>
+    invoke<PacketPage>("capture_packets", { filter, after }),
+  capturePacket: (number: number) => invoke<PacketDetail>("capture_packet", { number }),
+  captureExport: (filter: PacketFilter) =>
+    invoke<CaptureExport | null>("capture_export", { filter }),
 };
 
 export function errorText(e: unknown): string {

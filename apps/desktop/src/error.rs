@@ -35,6 +35,20 @@ impl From<sentinel_core::Error> for AppError {
     }
 }
 
+impl From<sentinel_pcap::Error> for AppError {
+    fn from(e: sentinel_pcap::Error) -> Self {
+        use sentinel_pcap::{Error, PcapError};
+        Self {
+            kind: match e {
+                Error::Pcap(PcapError::Io(_)) => ErrorKind::Os,
+                Error::NoPacket(_) => ErrorKind::NotFound,
+                _ => ErrorKind::InvalidInput,
+            },
+            message: e.to_string(),
+        }
+    }
+}
+
 impl From<StorageError> for AppError {
     fn from(e: StorageError) -> Self {
         Self {

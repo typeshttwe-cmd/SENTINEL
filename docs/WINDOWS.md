@@ -23,4 +23,4 @@ Windows reports ICMP times in whole milliseconds. SENTINEL measures around the c
 
 ## Packet capture
 
-Capture is not implemented yet. It will need [Npcap](https://npcap.com). Settings shows whether it is installed. SENTINEL never installs a driver.
+Live capture is not implemented yet; opening capture files is and needs no driver. It will need [Npcap](https://npcap.com). Settings shows whether it is installed. SENTINEL never installs a driver.

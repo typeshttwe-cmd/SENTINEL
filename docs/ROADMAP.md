@@ -37,9 +37,24 @@ Phases follow the master plan. An item is checked only when it works and has tes
 ## Beta
 
 - **Phase 4: Capture engine.** Npcap and libpcap backends, sessions, PCAP export.
-- **Phase 5: Protocols.** Bounds-checked dissectors with fixtures and fuzzing, packet inspector, flows.
-- **Phase 6: PCAP studio.** Streaming PCAP and PCAPNG readers.
 - **Phase 7: Diagnostics.** Ping, traceroute, DNS, TCP and MTU checks with reports.
+
+Phases 5 and 6 began before phase 4, because reading files needs no capture driver.
+
+**Phase 5: Protocols**
+
+- [x] Bounds-checked dissectors, tested with random damage and every possible cut
+- [x] Packet inspector with fields and bytes
+- [x] Conversations from capture files
+- [ ] Coverage-guided fuzzing
+- [ ] DHCP, NTP and QUIC
+- [ ] TCP stream reassembly
+
+**Phase 6: PCAP studio**
+
+- [x] Streaming PCAP and PCAPNG readers, statistics, filters and export
+- [ ] Verified with a collection of real captures from other tools
+- [ ] Comparing two captures, filtering by time
 
 ## 1.0 and later
 

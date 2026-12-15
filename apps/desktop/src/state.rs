@@ -10,6 +10,7 @@ use sentinel_discovery::OuiDatabase;
 use sentinel_storage::Storage;
 
 use crate::{
+    capture::CaptureState,
     discovery::ScanState,
     error::{AppError, Result},
     monitor::Running,
@@ -21,6 +22,7 @@ pub struct AppState {
     /// Held while starting or stopping, so the two cannot overlap.
     pub monitor: tokio::sync::Mutex<Option<Running>>,
     pub scan: Mutex<ScanState>,
+    pub capture: Mutex<CaptureState>,
     vendors: RwLock<OuiDatabase>,
 }
 
@@ -31,6 +33,7 @@ impl AppState {
             dir,
             monitor: tokio::sync::Mutex::default(),
             scan: Mutex::default(),
+            capture: Mutex::default(),
             vendors: RwLock::default(),
         }
     }

@@ -8,5 +8,6 @@ First alpha.
 - Device labels, groups, notes and history
 - Topology by IP network with SVG export
 - Throughput, gateway latency and packet loss with up to 7 days in view
+- Analysis of PCAP and PCAPNG files: statistics, conversations, packet details, filters and export
 - Command palette, dark and light theme
 - Database backup and integrity check

@@ -18,6 +18,8 @@ interface Props {
   /** Fixed upper limit, for percentages. */
   fixedMax?: number;
   stale?: boolean;
+  /** Replaces dates where times are relative. */
+  formatTime?: (t: number) => string;
   note?: string;
 }
 
@@ -43,7 +45,9 @@ export function linePath(
   return { path, dots };
 }
 
-export function Chart({ title, times, series, format, minMax, fixedMax, stale, note }: Props) {
+export function Chart(props: Props) {
+  const { title, times, series, format, minMax, fixedMax, stale, note, formatTime } = props;
+  const fullTime = formatTime ?? dateTime;
   const [width, setWidth] = useState(600);
   const [hover, setHover] = useState<number | null>(null);
   const [table, setTable] = useState(false);
@@ -122,7 +126,7 @@ export function Chart({ title, times, series, format, minMax, fixedMax, stale, n
                 .reverse()
                 .map(({ t, i }) => (
                   <tr key={t}>
-                    <td>{dateTime(t)}</td>
+                    <td>{fullTime(t)}</td>
                     {series.map((s) => (
                       <td key={s.name} className="num">
                         {format(s.values[i] ?? null)}
@@ -167,7 +171,7 @@ export function Chart({ title, times, series, format, minMax, fixedMax, stale, n
               const anchor = k === 0 ? "start" : k === ticks - 1 ? "end" : "middle";
               return (
                 <text key={k} x={x(i)} y={HEIGHT - 6} textAnchor={anchor}>
-                  {axisTime(t, span)}
+                  {formatTime ? formatTime(t) : axisTime(t, span)}
                 </text>
               );
             })}
@@ -193,7 +197,7 @@ export function Chart({ title, times, series, format, minMax, fixedMax, stale, n
               className="tip"
               style={x(at) > width / 2 ? { right: width - x(at) + 12 } : { left: x(at) + 12 }}
             >
-              <time>{dateTime(times[at]!)}</time>
+              <time>{fullTime(times[at]!)}</time>
               {series.map((s) => (
                 <div key={s.name}>
                   <i style={{ background: s.color }} />

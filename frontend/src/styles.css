@@ -667,6 +667,124 @@ progress {
   cursor: grab;
 }
 
+/* PCAP Analyzer */
+
+.bar {
+  width: 34%;
+}
+
+.bar i {
+  display: block;
+  height: 8px;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--download);
+}
+
+.problem td:first-child {
+  box-shadow: inset 2px 0 var(--bad);
+}
+
+.packet-filter :is(input, select) {
+  color: var(--text);
+}
+
+.packet-filter label {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.packet-filter input {
+  width: 90px;
+}
+
+.packet-filter input.wide {
+  width: 170px;
+}
+
+.packet-filter .row {
+  align-self: end;
+}
+
+.card-head > .row {
+  margin-left: auto;
+}
+
+.packets {
+  max-height: 420px;
+  overflow: auto;
+}
+
+.packets th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+}
+
+.packets td {
+  padding-block: 4px;
+}
+
+.packet {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) max-content;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1180px) {
+  .packet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.layers summary {
+  cursor: pointer;
+  padding: 5px 0;
+  font-weight: 600;
+}
+
+.layers button {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px;
+  width: 100%;
+  padding: 2px 6px;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.layers button:hover,
+.layers button[aria-pressed="true"] {
+  background: var(--raised);
+}
+
+.layers button span:first-child {
+  color: var(--muted);
+}
+
+.hex {
+  max-height: 420px;
+  overflow: auto;
+  margin: 0;
+  line-height: 1.6;
+  user-select: text;
+}
+
+.hex .offset {
+  color: var(--muted);
+}
+
+.hex mark {
+  background: var(--accent-fill);
+  color: #fff;
+}
+
 /* Overlays */
 
 .panel {

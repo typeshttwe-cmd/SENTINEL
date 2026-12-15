@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { api } from "../api";
 import { compareIp, deviceName, ipv4Of } from "../network";
-import { attempt, go, type Page, saveSettings, toggleMonitoring, useStore } from "../store";
+import { attempt, go, openCapture, type Page, saveSettings, toggleMonitoring, useStore } from "../store";
 import { Modal } from "./ui";
 
 interface Command {
@@ -16,6 +16,7 @@ const PAGES: [Page, string][] = [
   ["discovery", "Discovery"],
   ["topology", "Topology"],
   ["monitoring", "Monitoring"],
+  ["capture", "PCAP Analyzer"],
   ["settings", "Settings"],
 ];
 
@@ -41,6 +42,7 @@ export function Palette() {
             title: "Scan a network…",
             run: () => useStore.setState({ scanDialog: true }),
           },
+      { id: "capture", title: "Open a capture file…", run: () => void openCapture() },
       ...PAGES.map(([page, title]) => ({
         id: `page-${page}`,
         title: `Open ${title}`,

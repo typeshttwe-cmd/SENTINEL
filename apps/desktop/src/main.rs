@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod capture;
 mod commands;
 mod discovery;
 mod error;
@@ -126,6 +127,13 @@ fn main() {
             commands::backup_database,
             commands::check_database,
             commands::export_svg,
+            capture::capture_current,
+            capture::capture_open,
+            capture::capture_cancel,
+            capture::capture_close,
+            capture::capture_packets,
+            capture::capture_packet,
+            capture::capture_export,
         ])
         .build(tauri::generate_context!());
     match app {

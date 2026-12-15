@@ -14,6 +14,7 @@ ipnet = "2.12.3"
 sentinel-core = { version = "0.1.0", path = "../../crates/sentinel-core" }
 sentinel-discovery = { version = "0.1.0", path = "../../crates/sentinel-discovery" }
 sentinel-monitoring = { version = "0.1.0", path = "../../crates/sentinel-monitoring" }
+sentinel-pcap = { version = "0.1.0", path = "../../crates/sentinel-pcap" }
 sentinel-platform = { version = "0.1.0", path = "../../crates/sentinel-platform" }
 sentinel-storage = { version = "0.1.0", path = "../../crates/sentinel-storage" }
 serde = { version = "1.0.230", features = ["derive"] }

@@ -275,7 +275,7 @@ pub async fn import_vendors(app: AppHandle, state: State<'_, AppState>) -> Resul
     }))
 }
 
-async fn choose_save_path(
+pub async fn choose_save_path(
     app: &AppHandle,
     title: &str,
     name: String,

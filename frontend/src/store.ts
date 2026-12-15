@@ -1,6 +1,7 @@
 import { listen } from "@tauri-apps/api/event";
 import { create } from "zustand";
 import { api, errorText } from "./api";
+import type { Analysis } from "./types/Analysis";
 import type { DeviceEvent } from "./types/DeviceEvent";
 import type { DeviceView } from "./types/DeviceView";
 import type { Interface } from "./types/Interface";
@@ -8,10 +9,11 @@ import type { InterfaceSample } from "./types/InterfaceSample";
 import type { LatencyProbe } from "./types/LatencyProbe";
 import type { MonitorStatus } from "./types/MonitorStatus";
 import type { PlatformStatus } from "./types/PlatformStatus";
+import type { Progress } from "./types/Progress";
 import type { ScanStatus } from "./types/ScanStatus";
 import type { Settings } from "./types/Settings";
 
-export type Page = "overview" | "discovery" | "topology" | "monitoring" | "settings";
+export type Page = "overview" | "discovery" | "topology" | "monitoring" | "capture" | "settings";
 
 export interface Notice {
   id: number;
@@ -35,6 +37,11 @@ interface State {
   devices: DeviceView[];
   events: DeviceEvent[];
   openDevice: number | null;
+  capture: Analysis | null;
+  /** Changes with every opened file, so views of the old one are discarded. */
+  captureId: number;
+  opening: boolean;
+  openProgress: Progress | null;
   scanDialog: boolean;
   palette: boolean;
   notices: Notice[];
@@ -62,6 +69,10 @@ export const useStore = create<State>(() => ({
   devices: [],
   events: [],
   openDevice: null,
+  capture: null,
+  captureId: 0,
+  opening: false,
+  openProgress: null,
   scanDialog: false,
   palette: false,
   notices: [],
@@ -104,6 +115,23 @@ export async function loadDevices() {
 export const toggleMonitoring = () =>
   attempt(() => (get().monitor.running ? api.monitorStop() : api.monitorStart()));
 
+export async function openCapture() {
+  if (get().opening) return;
+  set({ opening: true, openProgress: null });
+  const capture = await attempt(api.captureOpen);
+  set((s) => ({
+    opening: false,
+    openProgress: null,
+    ...(capture ? { capture, captureId: s.captureId + 1, page: "capture" as const } : {}),
+  }));
+}
+
+export const closeCapture = () =>
+  attempt(async () => {
+    await api.captureClose();
+    set({ capture: null });
+  });
+
 export async function saveSettings(change: Partial<Settings>) {
   const old = get().settings;
   if (!old) return;
@@ -134,17 +162,21 @@ export async function connect() {
       }),
       listen<string>("monitor-problem", ({ payload }) => notify(payload, "error")),
       listen<ScanStatus>("scan-status", ({ payload }) => set({ scan: payload })),
+      listen<Progress>("capture-progress", ({ payload }) => {
+        if (get().opening) set({ openProgress: payload });
+      }),
       listen("devices-changed", () => void attempt(loadDevices)),
     ]);
-    const [settings, platform, monitor, scan] = await Promise.all([
+    const [settings, platform, monitor, scan, capture] = await Promise.all([
       api.settings(),
       api.platform(),
       api.monitorStatus(),
       api.scanStatus(),
+      api.capture(),
       loadInterfaces(),
       loadDevices(),
     ]);
-    set({ settings, platform, monitor, scan });
+    set({ settings, platform, monitor, scan, capture });
   });
   set({ ready: true });
 
